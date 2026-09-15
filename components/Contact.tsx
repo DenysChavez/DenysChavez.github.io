@@ -1,7 +1,7 @@
 "use client"
 
 import {motion} from "framer-motion"
-import {Mail, Code, User} from "lucide-react"
+import {Mail, Code, User, MapPin} from "lucide-react"
 
 const Contact = () => {
   return (
@@ -28,6 +28,9 @@ const Contact = () => {
             >
               <Mail size={20} /> denyschavezf@gmail.com
             </a>
+            <div className="flex items-center gap-2 text-text-secondary">
+              <MapPin size={20} /> Clifton Heights, PA
+            </div>
             <a
               href="https://github.com/DenysChavez"
               target="_blank"

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Your Name - Aspiring Cloud Engineer",
+  title: "Denys Chavez Fuentes - Cloud Computing Student & SAP BTP",
   description:
-    "Portfolio of an aspiring Cloud Engineer seeking entry-level opportunities in cloud computing and IT infrastructure.",
+    "Portfolio of Denys Chavez Fuentes, a Cloud Computing student with SAP BTP Fundamentals credentials and hands-on experience in business systems analysis, data modeling, and cloud automation.",
 }
 
 export default function RootLayout({

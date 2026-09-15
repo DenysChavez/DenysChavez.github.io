@@ -21,7 +21,7 @@ const Resume = () => {
           transition={{duration: 0.5, delay: 0.2}}
         >
           <a
-            href="/Denys_Chavez-Fuentes_Cloud_Engineer_Resume.pdf"
+            href="/Denys_Chavez-Fuentes_Resume.pdf"
             download
             className="inline-flex items-center gap-2 bg-primary text-surface px-6 py-3 rounded-lg hover:bg-primary-hover transition-colors mb-8 font-medium"
           >
@@ -40,23 +40,27 @@ const Resume = () => {
           </h3>
           <ul className="space-y-3 text-left text-text-secondary">
             <li>
-              Hands-on Azure and AWS cloud engineering lab experience (2024-2026)
+              SAP BTP Fundamentals credentials (Levels 1&ndash;2): Cockpit,
+              account/subaccount structure, IAS/IPS identity & access
+              management, Cloud Foundry orgs & spaces
             </li>
             <li>
-              Built secure IAM/RBAC strategies with least-privilege and
-              permission boundaries
+              Ran end-to-end discovery for a small business and documented a
+              20-section functional & technical specification before any
+              build work began
             </li>
             <li>
-              Designed multi-tier VPC and VNet networking with peering, private
-              connectivity, and monitoring
+              Designed an inventory data model and consolidated four inquiry
+              flows into one unified lead-tracking pipeline
             </li>
             <li>
-              Implemented serverless and event-driven workloads with Lambda,
-              Azure Functions, EventBridge, Event Grid, and Service Bus
+              Deployed a private AWS environment with modular Terraform,
+              least-privilege IAM, encryption at rest, and automated,
+              tested backups
             </li>
             <li>
-              Applied CI/CD and deployment automation using Azure CLI,
-              deployment slots, Bash, and Python
+              Methodical root-cause problem solver &mdash; validates every fix
+              through structured, repeated testing
             </li>
           </ul>
         </motion.div>

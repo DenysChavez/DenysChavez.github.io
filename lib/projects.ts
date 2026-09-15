@@ -11,58 +11,39 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "AWS Static Website Hosting & Security",
-    slug: "aws-static-website-hosting-security",
+    title: "Client Inventory & Lead-Tracking Platform",
+    slug: "client-inventory-lead-tracking-platform",
     description:
-      "Deployed a production-style static website on Amazon S3 with secure bucket policy controls and hardened access settings.",
+      "Serve as the sole technical point of contact for a custom-furniture business, taking a client relationship from discovery through launch and ongoing maintenance.",
     details:
-      "Designed and deployed an AWS S3 static website with public access controls, IAM-based least-privilege permissions, S3 versioning, and server-side encryption to improve data integrity and security posture.",
+      "Ran end-to-end discovery and documented a 20-section specification (user journeys, data model, UX, SEO, security) before any build work began. Designed an inventory data model tracking three product types (one-of-a-kind, limited-stock, made-to-order) and consolidated four separate inquiry flows into one unified lead-tracking pipeline. Automated owner notifications for every incoming lead with Resend and launched a live email-capture page ahead of the full release. Built the full-stack site on Next.js 16 and Payload CMS 3 with a Postgres (Neon) database and Vercel CI/CD, with fallback content so pages never break before real data exists.",
     technologies: [
-      "AWS S3",
-      "IAM",
-      "Bucket Policies",
-      "S3 Versioning",
-      "Server-Side Encryption",
-    ],
-    githubLink: "https://github.com/denyschavez",
-    demoLink: "https://denyschavez.github.io",
-  },
-  {
-    title: "AWS VPC Network Architecture & Security",
-    slug: "aws-vpc-network-architecture-security",
-    description:
-      "Built a multi-tier VPC architecture with segmented subnets, controlled routing, and private service access for secure cloud networking.",
-    details:
-      "Designed a secure multi-AZ AWS VPC with public/private subnet segmentation, Internet and NAT Gateways, VPC Peering, VPC Endpoints for private S3 access, and CloudWatch-integrated Flow Logs for monitoring and audit readiness.",
-    technologies: [
-      "AWS VPC",
-      "Subnets",
-      "Route Tables",
-      "Internet Gateway",
-      "NAT Gateway",
-      "VPC Peering",
-      "VPC Flow Logs",
-      "CloudWatch",
-      "VPC Endpoints",
-    ],
-    githubLink: "https://github.com/denyschavez",
-    demoLink: "https://denyschavez.github.io",
-  },
-  {
-    title: "Spotify Clone (AI-Assisted Full-Stack)",
-    slug: "spotify-clone-ai-assisted-full-stack",
-    description:
-      "Created a full-stack music streaming app using AI-assisted development workflows and modular React architecture.",
-    details:
-      "Built a full-stack music app with queue management, playback sequencing, and state-driven UI behavior. Used Cursor-assisted code exploration workflows and secure project configuration practices including .cursorignore optimization.",
-    technologies: [
-      "React",
+      "Next.js 16",
+      "Payload CMS 3",
+      "PostgreSQL (Neon)",
+      "Vercel CI/CD",
+      "Resend",
       "TypeScript",
-      "Full-Stack Architecture",
-      "State Management",
-      "Cursor AI",
     ],
-    githubLink: "https://github.com/denyschavez",
-    demoLink: "https://denyschavez.github.io",
+    githubLink: "https://github.com/DenysChavez",
+    demoLink: "https://github.com/DenysChavez",
+  },
+  {
+    title: "Secure AWS Environment with Automated Controls",
+    slug: "secure-aws-environment-automated-controls",
+    description:
+      "Designed and deployed a private AWS environment with modular Terraform, replacing manual console setup with version-controlled, auditable infrastructure-as-code.",
+    details:
+      "Applied root cause analysis to a silent connectivity failure with no shell access: injected a diagnostic script, traced the cause to a misconfigured image filter, and implemented a one-line corrective fix. Replaced full administrator access with a least-privilege access policy, validated through four rounds of live testing to catch missing permissions before sign-off. Implemented access and data controls (zero inbound network exposure, encryption at rest, versioning) plus automated daily backups with tested restores. Set up proactive cost oversight with CloudWatch billing alarms and SNS alerts, plus on-demand teardown of the most expensive resources.",
+    technologies: [
+      "Terraform",
+      "AWS IAM",
+      "AWS S3",
+      "CloudWatch",
+      "SNS",
+      "AWS Backup",
+    ],
+    githubLink: "https://github.com/DenysChavez",
+    demoLink: "https://github.com/DenysChavez",
   },
 ]

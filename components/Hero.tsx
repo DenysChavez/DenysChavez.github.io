@@ -13,7 +13,7 @@ const Hero = () => {
         <div className="flex flex-col-reverse items-center gap-10 md:flex-row md:items-center md:gap-16">
           <div className="w-56 h-56 shrink-0 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl shadow-primary/10 bg-slate-950">
             <Image
-              src="profile.jpg"
+              src="/profile.jpg"
               alt="Professional profile picture"
               width={224}
               height={224}
@@ -37,7 +37,7 @@ const Hero = () => {
               transition={{duration: 0.5, delay: 0.2}}
               className="text-xl md:text-2xl text-secondary mb-6"
             >
-              Cloud Engineer
+              Cloud Computing Student · SAP BTP & Business Systems Analysis
             </motion.h2>
             <motion.p
               initial={{opacity: 0, y: 20}}
@@ -45,12 +45,14 @@ const Hero = () => {
               transition={{duration: 0.5, delay: 0.4}}
               className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto md:mx-0"
             >
-              Results-driven Cloud Engineering candidate with hands-on
-              experience across AWS and Microsoft Azure. I design secure cloud
-              networking, implement least-privilege IAM/RBAC, and automate
-              deployments with Python and Azure CLI. Open to entry-level Cloud
-              Engineer roles focused on infrastructure, hybrid environments, and
-              scalable application architecture.
+              Detail-oriented Cloud Computing student with SAP BTP
+              Fundamentals credentials and hands-on experience turning
+              business requirements into documented, working systems. I run
+              discovery, write functional specs, and build the data models and
+              automation behind them &mdash; from a client inventory and
+              lead-tracking platform to a Terraform-managed AWS environment.
+              Looking to bring systems, data, and process-improvement skills
+              to an SAP environment.
             </motion.p>
             <motion.div
               initial={{opacity: 0, y: 20}}
@@ -65,7 +67,7 @@ const Hero = () => {
                 View Projects
               </a>
               <a
-                href="Denys_Chavez-Fuentes_Cloud_Engineer_Resume.pdf"
+                href="/Denys_Chavez-Fuentes_Resume.pdf"
                 download
                 className="border border-primary text-primary px-6 py-3 rounded-lg hover:bg-primary/5 transition-colors font-medium"
               >
