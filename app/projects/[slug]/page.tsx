@@ -1,77 +1,41 @@
-import Link from "next/link"
-import {notFound} from "next/navigation"
-import {projects} from "../../../lib/projects"
-
-interface ProjectPageProps {
-  params: {
-    slug: string
-  }
-}
-
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { profile } from "@/lib/profile";
+import { pageMetadata, projectPath } from "@/lib/site";
+import { projects, statuses } from "@/lib/projects";
+import { Tags } from "@/components/ProjectCard";
+type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }))
+  return projects.map(({ slug }) => ({ slug }));
 }
-
-export default async function ProjectPage({ params }: ProjectPageProps) {
-    const { slug } = await params
-    const project = projects.find((item) => item.slug === slug)
-
-  if (!project) {
-    notFound()
-  }
-
+async function getProject({ params }: Props) {
+  const { slug } = await params;
+  return projects.find((project) => project.slug === slug) ?? notFound();
+}
+export async function generateMetadata(props: Props) {
+  const project = await getProject(props);
+  return pageMetadata(
+    project.title + " | " + profile.name,
+    project.description,
+    projectPath(project.slug, true),
+  );
+}
+export default async function ProjectPage(props: Props) {
+  const project = await getProject(props);
   return (
-    <section className="min-h-screen py-16 bg-background">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex flex-col gap-8 bg-surface border border-border rounded-3xl p-8 shadow-lg">
-          <div className="space-y-4">
-            <Link
-              href="/#projects"
-              className="inline-flex items-center text-primary hover:text-primary-hover transition-colors"
-            >
-              ← Back to Projects
-            </Link>
-            <h1 className="text-4xl md:text-5xl font-bold text-text-primary">
-              {project.title}
-            </h1>
-            <p className="text-lg text-text-secondary max-w-3xl">
-              {project.details}
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <h2 className="text-xl font-semibold text-text-primary mb-2">
-                Summary
-              </h2>
-              <p className="text-text-secondary">{project.description}</p>
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold text-text-primary mb-2">
-                Technologies
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-border p-6 bg-background/80">
-              <h3 className="text-lg font-semibold text-text-primary mb-2">
-                Project Slug
-              </h3>
-              <p className="text-text-secondary">{project.slug}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+    <main className="project">
+      <Link href="/#projects">← All projects</Link>
+      <section>
+        <div className="eyebrow">{statuses[project.status].label}</div>
+        <h1>{project.title}</h1>
+        <p className="lead">{project.description}</p>
+        <Tags technologies={project.technologies} />
+        <h2>Technical details</h2>
+        <p>{project.details}</p>
+        <h2>Engineering takeaway</h2>
+        <p>{project.takeaway}</p>
+        <Link href="/#contact">Contact Denys</Link>
+      </section>
+    </main>
+  );
 }

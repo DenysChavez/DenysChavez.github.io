@@ -1,39 +1,29 @@
-"use client"
-
-import {motion} from "framer-motion"
-import ProjectCard from "./ProjectCard"
-import {projects} from "../lib/projects"
-
-const Projects = () => {
+import { projects } from "@/lib/projects";
+import { profile } from "@/lib/profile";
+import ProjectCard from "./ProjectCard";
+export default function Projects() {
   return (
-    <section id="projects" className="py-16 bg-background">
-      <div className="max-w-7xl mx-auto px-4">
-        <motion.h2
-          initial={{opacity: 0, y: 20}}
-          whileInView={{opacity: 1, y: 0}}
-          transition={{duration: 0.5}}
-          className="text-3xl font-bold text-center mb-12 text-text-primary"
-        >
-          Projects
-        </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.slug}
-              initial={{opacity: 0, y: 20}}
-              whileInView={{opacity: 1, y: 0}}
-              transition={{duration: 0.5, delay: index * 0.1}}
-            >
-              <ProjectCard
-                {...project}
-                detailsLink={`/projects/${project.slug}`}
-              />
-            </motion.div>
-          ))}
-        </div>
+    <section id="projects">
+      <div className="eyebrow">01 / Portfolio</div>
+      <h2>Engineering projects</h2>
+      <p>
+        AWS labs, a cost investigation and ongoing work on home infrastructure
+        and business systems.
+      </p>
+      <div className="grid">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            number={index + 1}
+          />
+        ))}
+      </div>
+      <div className="actions">
+        <a className="btn" href={profile.github + "?tab=repositories"}>
+          Explore GitHub repositories ↗
+        </a>
       </div>
     </section>
-  )
+  );
 }
-
-export default Projects
