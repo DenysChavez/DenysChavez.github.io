@@ -1,60 +1,43 @@
-import Link from "next/link"
-import {motion} from "framer-motion"
-
-interface ProjectCardProps {
-  title: string
-  description: string
-  technologies: string[]
-  githubLink: string
-  demoLink: string
-  image?: string
-  detailsLink?: string
-}
-
-const ProjectCard = ({
-  title,
-  description,
-  technologies,
-  image,
-  detailsLink,
-}: ProjectCardProps) => {
+import { statuses, type Project } from "@/lib/projects";
+import { projectPath } from "@/lib/site";
+export function Tags({ technologies }: { technologies: string[] }) {
   return (
-    <motion.div
-      whileHover={{scale: 1.05}}
-      className="bg-surface rounded-lg shadow-md p-6 border border-border hover:border-border-hover transition-colors"
-    >
-      {image && (
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-48 object-cover rounded mb-4"
-        />
-      )}
-      <h3 className="text-xl font-semibold mb-2 text-text-primary">{title}</h3>
-      <p className="text-text-secondary mb-4">{description}</p>
-      <div className="mb-4">
-        <h4 className="font-medium mb-2 text-text-primary">Technologies:</h4>
-        <div className="flex flex-wrap gap-2">
-          {technologies.map((tech) => (
-            <span
-              key={tech}
-              className="bg-secondary/10 text-secondary px-2 py-1 rounded text-sm font-medium"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-      {detailsLink && (
-        <Link
-          href={detailsLink}
-          className="inline-flex items-center justify-center rounded-lg border border-primary px-4 py-3 text-center text-primary hover:bg-primary/10 transition-colors font-medium"
-        >
-          View Details
-        </Link>
-      )}
-    </motion.div>
-  )
+    <div className="tags">
+      {technologies.map((tag) => (
+        <span key={tag}>{tag}</span>
+      ))}
+    </div>
+  );
 }
-
-export default ProjectCard
+export default function ProjectCard({
+  project,
+  number,
+}: {
+  project: Project;
+  number: number;
+}) {
+  return (
+    <article className="card">
+      <div className="meta">
+        PROJECT / {String(number).padStart(2, "0")}
+        <span
+          className="status"
+          data-complete={statuses[project.status].complete}
+        >
+          {statuses[project.status].label}
+        </span>
+      </div>
+      <h3>
+        <a href={projectPath(project.slug)}>{project.title}</a>
+      </h3>
+      <p>{project.description}</p>
+      <Tags technologies={project.technologies} />
+      <details>
+        <summary aria-label={`Technical details for ${project.title}`}>
+          Technical details
+        </summary>
+        <p>{project.details}</p>
+      </details>
+    </article>
+  );
+}
